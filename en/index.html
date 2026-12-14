@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review IT spending | FinOps · Zion Tech Group</title><meta name="description" content="Add cloud, AI and software costs. Count each charge once, using the same billing period. Your entries stay in this tab.">
+<link rel="canonical" href="https://ziontechgroup.com/finops-spend-analyzer/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/finops-spend-analyzer/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/finops-spend-analyzer/en/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/finops-spend-analyzer/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/finops-spend-analyzer/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/finops-spend-analyzer/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/finops-spend-analyzer/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/finops-spend-analyzer/review.css">
+<script src="/finops-spend-analyzer/review.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/en/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-en.html#p-finops-spend-analyzer">App directory</a>
+<a href="/en/discovery/#dq">Free Discovery</a></nav></div>
+<nav class="wrap languages" aria-label="Language"><a href="/finops-spend-analyzer/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/finops-spend-analyzer/en/" lang="en" hreflang="en" aria-current="page">English</a><a href="/finops-spend-analyzer/es/" lang="es" hreflang="es">Español</a><a href="/finops-spend-analyzer/fr/" lang="fr" hreflang="fr">Français</a><a href="/finops-spend-analyzer/de/" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main class="wrap" id="main"><p class="eyebrow">FinOps</p><h1>Review IT spending</h1><p class="lead">Add cloud, AI and software costs. Count each charge once, using the same billing period. Your entries stay in this tab.</p>
+<details id="task-example" open><summary>Illustrative example in BRL</summary>
+<p>BRL 14,000 in cloud costs, 1,800 in AI and 4,500 in software total BRL 20,300 per month. Twelve identical months would cost BRL 243,600.</p></details>
+<div class="review">
+<form id="finops-form" hidden autocomplete="off"><h2>Monthly costs in Brazilian reais</h2>
+<label>Company or project (optional)<input id="company" maxlength="90"></label>
+<div class="fields"><label>AWS<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-aws" value="8000"></label><label>Azure<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-azure" value="4000"></label><label>Google Cloud<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-gcp" value="2000"></label><label>Other cloud providers<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-other" value="0"></label><label>Separate AI and API charges<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="genai-spend" value="1800"></label><label>Software subscriptions<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="saas-spend" value="4500"></label><label>Are any resources missing owner tags?<select id="untagged"><option value="unknown">Unsure</option><option value="yes-many" selected>Yes, many</option><option value="yes-some">Yes, some</option><option value="no">No</option></select></label><label>Do you suspect idle resources?<select id="idle-suspected"><option value="unknown">Unsure</option><option value="yes" selected>Yes</option><option value="no">No</option></select></label><label>Committed usage<select id="commitments"><option value="none">None</option><option value="partial" selected>Some</option><option value="most">Most</option></select></label>
+<label>Servers<input type="number" id="servers" inputmode="numeric" value="35" step="1" min="0" max="10000000" required></label>
+<label>Environments<input type="number" id="environments" inputmode="numeric" value="3" step="1" min="1" max="100000" required></label></div>
+<div class="controls"><button type="submit">Build report</button>
+<button type="reset">Reset example</button></div></form>
+<section id="results" tabindex="-1" hidden><h2>Spending report</h2><strong id="context"></strong>
+<table><thead><tr><th scope="col">Group</th><th scope="col">Month</th><th scope="col">Year</th></tr></thead>
+<tbody><tr><th scope="row">Cloud</th><td></td><td></td></tr><tr><th scope="row">AI and APIs</th><td></td><td></td></tr><tr><th scope="row">Software</th><td></td><td></td></tr><tr><th scope="row">Total</th><td></td><td></td></tr></tbody></table>
+<p>The annual projection repeats this month 12 times. The checklist flags items to verify. Only usage data can confirm waste.</p>
+<h3>What to check</h3><ul><li hidden>Check each machine during peak and quiet periods.</li><li hidden>Check whether disks, IPs and snapshots still have a server owner.</li><li hidden>List the owner and operating hours of each environment.</li><li hidden>Assign untagged charges to a team or project.</li><li hidden>Compare AI spend per completed task over the same period.</li><li hidden>Compare steady usage with existing commitments.</li><li hidden>Check active seats and renewal dates.</li></ul>
+<p id="empty">Compare with the previous invoice.</p>
+<button type="button" id="print">Print or save as PDF</button></section>
+</div><nav class="more"><a href="/en/cloud-cost-estimator/">Estimate cloud costs</a>
+<a href="/zion-app-network/lab/en/ai-finops-suite.html">Time an invoice review</a>
+<a href="/managed-it-health-check/en/">Review IT support</a>
+</nav></main></body></html>

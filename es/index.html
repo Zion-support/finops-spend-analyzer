@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisa el gasto de TI | FinOps · Zion Tech Group</title><meta name="description" content="Suma nube, IA y software. Cuenta cada cargo una sola vez en el mismo periodo. Los datos quedan en esta pestaña.">
+<link rel="canonical" href="https://ziontechgroup.com/finops-spend-analyzer/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/finops-spend-analyzer/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/finops-spend-analyzer/en/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/finops-spend-analyzer/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/finops-spend-analyzer/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/finops-spend-analyzer/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/finops-spend-analyzer/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/finops-spend-analyzer/review.css">
+<script src="/finops-spend-analyzer/review.js" defer></script></head>
+<body><a class="skip" href="#main">Ir al contenido</a>
+<header><div class="wrap top"><a class="brand" href="/es/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-es.html#p-finops-spend-analyzer">Directorio de aplicaciones</a>
+<a href="/es/discovery/#dq">Discovery gratuito</a></nav></div>
+<nav class="wrap languages" aria-label="Idioma"><a href="/finops-spend-analyzer/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/finops-spend-analyzer/en/" lang="en" hreflang="en">English</a><a href="/finops-spend-analyzer/es/" lang="es" hreflang="es" aria-current="page">Español</a><a href="/finops-spend-analyzer/fr/" lang="fr" hreflang="fr">Français</a><a href="/finops-spend-analyzer/de/" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main class="wrap" id="main"><p class="eyebrow">FinOps</p><h1>Revisa el gasto de TI</h1><p class="lead">Suma nube, IA y software. Cuenta cada cargo una sola vez en el mismo periodo. Los datos quedan en esta pestaña.</p>
+<details id="task-example" open><summary>Ejemplo ficticio en reales</summary>
+<p>14.000 reales de nube, 1.800 de IA y 4.500 de software suman 20.300 al mes. Doce meses iguales costarían 243.600 reales.</p></details>
+<div class="review">
+<form id="finops-form" hidden autocomplete="off"><h2>Gastos mensuales en reales brasileños</h2>
+<label>Empresa o proyecto (opcional)<input id="company" maxlength="90"></label>
+<div class="fields"><label>AWS<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-aws" value="8000"></label><label>Azure<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-azure" value="4000"></label><label>Google Cloud<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-gcp" value="2000"></label><label>Otros proveedores de nube<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-other" value="0"></label><label>IA y API aparte<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="genai-spend" value="1800"></label><label>Suscripciones de software<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="saas-spend" value="4500"></label><label>¿Hay recursos sin responsable identificado?<select id="untagged"><option value="unknown">No lo sé</option><option value="yes-many" selected>Sí, muchos</option><option value="yes-some">Sí, algunos</option><option value="no">No</option></select></label><label>¿Sospechas que hay recursos inactivos?<select id="idle-suspected"><option value="unknown">No lo sé</option><option value="yes" selected>Sí</option><option value="no">No</option></select></label><label>Uso contratado por adelantado<select id="commitments"><option value="none">Ninguno</option><option value="partial" selected>Parte</option><option value="most">La mayoría</option></select></label>
+<label>Servidores<input type="number" id="servers" inputmode="numeric" value="35" step="1" min="0" max="10000000" required></label>
+<label>Entornos<input type="number" id="environments" inputmode="numeric" value="3" step="1" min="1" max="100000" required></label></div>
+<div class="controls"><button type="submit">Crear informe</button>
+<button type="reset">Restaurar ejemplo</button></div></form>
+<section id="results" tabindex="-1" hidden><h2>Informe de gastos</h2><strong id="context"></strong>
+<table><thead><tr><th scope="col">Grupo</th><th scope="col">Mes</th><th scope="col">Año</th></tr></thead>
+<tbody><tr><th scope="row">Nube</th><td></td><td></td></tr><tr><th scope="row">IA y API</th><td></td><td></td></tr><tr><th scope="row">Software</th><td></td><td></td></tr><tr><th scope="row">Total</th><td></td><td></td></tr></tbody></table>
+<p>La proyección anual repite este mes 12 veces. Revisa los puntos indicados. Solo el consumo medido permite confirmar el desperdicio.</p>
+<h3>Qué revisar</h3><ul><li hidden>Revisa cada máquina en horas punta y de baja demanda.</li><li hidden>Revisa discos, direcciones IP y copias sin servidor asociado.</li><li hidden>Anota el responsable y el horario de cada entorno.</li><li hidden>Asigna los cargos sin etiqueta a un equipo o proyecto.</li><li hidden>Compara el gasto en IA por tarea completada en el mismo periodo.</li><li hidden>Compara el uso estable con los compromisos existentes.</li><li hidden>Revisa las licencias activas y las fechas de renovación.</li></ul>
+<p id="empty">Compara con la factura anterior.</p>
+<button type="button" id="print">Imprimir o guardar en PDF</button></section>
+</div><nav class="more"><a href="/es/cloud-cost-estimator/">Estimar costes de nube</a>
+<a href="/zion-app-network/lab/es/ai-finops-suite.html">Simular la revisión de la factura</a>
+<a href="/managed-it-health-check/es/">Evaluar el soporte de TI</a>
+</nav></main></body></html>
