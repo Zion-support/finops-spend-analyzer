@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT-Ausgaben prüfen | FinOps · Zion Tech Group</title><meta name="description" content="Addieren Sie Cloud-, KI- und Softwarekosten für denselben Zeitraum. Zählen Sie jede Position nur einmal. Ihre Eingaben bleiben in diesem Tab.">
+<link rel="canonical" href="https://ziontechgroup.com/finops-spend-analyzer/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/finops-spend-analyzer/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/finops-spend-analyzer/en/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/finops-spend-analyzer/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/finops-spend-analyzer/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/finops-spend-analyzer/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/finops-spend-analyzer/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/finops-spend-analyzer/review.css">
+<script src="/finops-spend-analyzer/review.js" defer></script></head>
+<body><a class="skip" href="#main">Zum Inhalt</a>
+<header><div class="wrap top"><a class="brand" href="/de/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-de.html#p-finops-spend-analyzer">App-Verzeichnis</a>
+<a href="/de/discovery/#dq">Kostenloses Discovery</a></nav></div>
+<nav class="wrap languages" aria-label="Sprache"><a href="/finops-spend-analyzer/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/finops-spend-analyzer/en/" lang="en" hreflang="en">English</a><a href="/finops-spend-analyzer/es/" lang="es" hreflang="es">Español</a><a href="/finops-spend-analyzer/fr/" lang="fr" hreflang="fr">Français</a><a href="/finops-spend-analyzer/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></nav></header>
+<main class="wrap" id="main"><p class="eyebrow">FinOps</p><h1>IT-Ausgaben prüfen</h1><p class="lead">Addieren Sie Cloud-, KI- und Softwarekosten für denselben Zeitraum. Zählen Sie jede Position nur einmal. Ihre Eingaben bleiben in diesem Tab.</p>
+<details open><summary>Beispiel in Real</summary>
+<p>14.000 Real für Cloud, 1.800 für KI und 4.500 für Software ergeben 20.300 Real im Monat. Bei gleichbleibenden Kosten sind das 243.600 Real im Jahr.</p></details>
+<div class="review">
+<form id="finops-form" hidden autocomplete="off"><h2>Monatskosten in brasilianischen Real</h2>
+<label>Unternehmen oder Projekt (optional)<input id="company" maxlength="90"></label>
+<div class="fields"><label>AWS<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-aws" value="8000"></label><label>Azure<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-azure" value="4000"></label><label>Google Cloud<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-gcp" value="2000"></label><label>Andere Cloud-Anbieter<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-other" value="0"></label><label>Separate KI- und API-Kosten<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="genai-spend" value="1800"></label><label>Software-Abonnements<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="saas-spend" value="4500"></label><label>Fehlen Angaben zur Zuständigkeit?<select id="untagged"><option value="unknown">Unbekannt</option><option value="yes-many" selected>Ja, viele</option><option value="yes-some">Ja, einige</option><option value="no">Nein</option></select></label><label>Vermuten Sie ungenutzte Ressourcen?<select id="idle-suspected"><option value="unknown">Unbekannt</option><option value="yes" selected>Ja</option><option value="no">Nein</option></select></label><label>Vertraglich gebundene Nutzung<select id="commitments"><option value="none">Keine</option><option value="partial" selected>Teilweise</option><option value="most">Überwiegend</option></select></label>
+<label>Server<input type="number" id="servers" inputmode="numeric" value="35" step="1" min="0" max="10000000" required></label>
+<label>Umgebungen<input type="number" id="environments" inputmode="numeric" value="3" step="1" min="1" max="100000" required></label></div>
+<div class="controls"><button type="submit">Bericht erstellen</button>
+<button type="reset">Beispiel zurücksetzen</button></div></form>
+<section id="results" tabindex="-1" hidden><h2>Ausgabenbericht</h2><strong id="context"></strong>
+<table><thead><tr><th scope="col">Posten</th><th scope="col">Monat</th><th scope="col">Jahr</th></tr></thead>
+<tbody><tr><th scope="row">Cloud</th><td></td><td></td></tr><tr><th scope="row">KI und APIs</th><td></td><td></td></tr><tr><th scope="row">Software</th><td></td><td></td></tr><tr><th scope="row">Gesamt</th><td></td><td></td></tr></tbody></table>
+<p>Die Jahresprojektion setzt zwölf gleiche Monate voraus. Prüfen Sie die Hinweise anhand tatsächlicher Nutzungsdaten.</p>
+<h3>Prüfpunkte</h3><ul><li hidden>Prüfen Sie die Last pro Maschine zu Spitzen- und Nebenzeiten.</li><li hidden>Prüfen Sie Datenträger, IP-Adressen und Snapshots ohne Serverzuordnung.</li><li hidden>Erfassen Sie Zuständigkeit und Betriebszeiten jeder Umgebung.</li><li hidden>Ordnen Sie nicht gekennzeichnete Kosten einem Team oder Projekt zu.</li><li hidden>Vergleichen Sie die KI-Kosten je erledigter Aufgabe im selben Zeitraum.</li><li hidden>Vergleichen Sie die Grundlast mit bestehenden Verträgen.</li><li hidden>Prüfen Sie aktive Lizenzen und Verlängerungstermine.</li></ul>
+<p id="empty">Vergleichen Sie mit der letzten Rechnung.</p>
+<button type="button" id="print">Drucken oder als PDF speichern</button></section>
+</div><nav class="more"><a href="/de/cloud-cost-estimator/">Cloud-Kosten schätzen</a>
+<a href="/zion-app-network/lab/de/ai-finops-suite.html">Zeit für Rechnungsprüfung schätzen</a>
+<a href="/managed-it-health-check/de/">IT-Support prüfen</a>
+</nav></main></body></html>

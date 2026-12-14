@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examiner les dépenses informatiques | FinOps · Zion Tech Group</title><meta name="description" content="Additionnez les coûts du cloud, de l’IA et des logiciels sur une même période, sans doublons. Les données restent dans cet onglet.">
+<link rel="canonical" href="https://ziontechgroup.com/finops-spend-analyzer/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/finops-spend-analyzer/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/finops-spend-analyzer/en/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/finops-spend-analyzer/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/finops-spend-analyzer/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/finops-spend-analyzer/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/finops-spend-analyzer/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/finops-spend-analyzer/review.css">
+<script src="/finops-spend-analyzer/review.js" defer></script></head>
+<body><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="wrap top"><a class="brand" href="/fr/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-fr.html#p-finops-spend-analyzer">Répertoire des applications</a>
+<a href="/fr/discovery/#dq">Discovery gratuit</a></nav></div>
+<nav class="wrap languages" aria-label="Langue"><a href="/finops-spend-analyzer/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/finops-spend-analyzer/en/" lang="en" hreflang="en">English</a><a href="/finops-spend-analyzer/es/" lang="es" hreflang="es">Español</a><a href="/finops-spend-analyzer/fr/" lang="fr" hreflang="fr" aria-current="page">Français</a><a href="/finops-spend-analyzer/de/" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main class="wrap" id="main"><p class="eyebrow">FinOps</p><h1>Examiner les dépenses informatiques</h1><p class="lead">Additionnez les coûts du cloud, de l’IA et des logiciels sur une même période, sans doublons. Les données restent dans cet onglet.</p>
+<details open><summary>Exemple fictif en réaux</summary>
+<p>14 000 réaux pour le cloud, 1 800 pour l’IA et 4 500 pour les logiciels donnent 20 300 réaux par mois, soit 243 600 sur douze mois identiques.</p></details>
+<div class="review">
+<form id="finops-form" hidden autocomplete="off"><h2>Coûts mensuels en réaux brésiliens</h2>
+<label>Entreprise ou projet (facultatif)<input id="company" maxlength="90"></label>
+<div class="fields"><label>AWS<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-aws" value="8000"></label><label>Azure<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-azure" value="4000"></label><label>Google Cloud<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-gcp" value="2000"></label><label>Autres fournisseurs cloud<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="cloud-other" value="0"></label><label>IA et API hors facture cloud<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="genai-spend" value="1800"></label><label>Abonnements logiciels<input type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required id="saas-spend" value="4500"></label><label>Certains responsables sont-ils inconnus ?<select id="untagged"><option value="unknown">Je ne sais pas</option><option value="yes-many" selected>Beaucoup</option><option value="yes-some">Quelques-uns</option><option value="no">Non</option></select></label><label>Soupçonnez-vous des ressources inutilisées ?<select id="idle-suspected"><option value="unknown">Je ne sais pas</option><option value="yes" selected>Oui</option><option value="no">Non</option></select></label><label>Engagement de consommation<select id="commitments"><option value="none">Aucun</option><option value="partial" selected>Une partie</option><option value="most">La majorité</option></select></label>
+<label>Serveurs<input type="number" id="servers" inputmode="numeric" value="35" step="1" min="0" max="10000000" required></label>
+<label>Environnements<input type="number" id="environments" inputmode="numeric" value="3" step="1" min="1" max="100000" required></label></div>
+<div class="controls"><button type="submit">Créer le bilan</button>
+<button type="reset">Rétablir l’exemple</button></div></form>
+<section id="results" tabindex="-1" hidden><h2>Bilan des dépenses</h2><strong id="context"></strong>
+<table><thead><tr><th scope="col">Poste</th><th scope="col">Mois</th><th scope="col">Année</th></tr></thead>
+<tbody><tr><th scope="row">Cloud</th><td></td><td></td></tr><tr><th scope="row">IA et API</th><td></td><td></td></tr><tr><th scope="row">Logiciels</th><td></td><td></td></tr><tr><th scope="row">Total</th><td></td><td></td></tr></tbody></table>
+<p>La projection annuelle reprend ce mois 12 fois. Vérifiez les points indiqués. Seule la consommation mesurée permet de confirmer le gaspillage.</p>
+<h3>Points à vérifier</h3><ul><li hidden>Vérifiez chaque machine en période de pointe et en période creuse.</li><li hidden>Vérifiez les disques, adresses IP et instantanés sans serveur associé.</li><li hidden>Notez le responsable et les horaires de chaque environnement.</li><li hidden>Rattachez les frais sans étiquette à une équipe ou à un projet.</li><li hidden>Comparez le coût de l’IA par tâche terminée sur la même période.</li><li hidden>Comparez la consommation stable aux engagements en cours.</li><li hidden>Vérifiez les licences actives et les dates de renouvellement.</li></ul>
+<p id="empty">Comparez avec la facture précédente.</p>
+<button type="button" id="print">Imprimer ou enregistrer en PDF</button></section>
+</div><nav class="more"><a href="/fr/cloud-cost-estimator/">Estimer les coûts cloud</a>
+<a href="/zion-app-network/lab/fr/ai-finops-suite.html">Estimer la durée du contrôle</a>
+<a href="/managed-it-health-check/fr/">Évaluer le support informatique</a>
+</nav></main></body></html>
