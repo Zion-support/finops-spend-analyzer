@@ -68,7 +68,7 @@ def render(code):
 <a href="/{code}/discovery/#dq">{t('Discovery gratuito|Free Discovery|Discovery gratuito|Discovery gratuit|Kostenloses Discovery')}</a></nav></div>
 <nav class="wrap languages" aria-label="{t('Idioma|Language|Idioma|Langue|Sprache')}">{links}</nav></header>
 <main class="wrap" id="main"><p class="eyebrow">FinOps</p><h1>{title}</h1><p class="lead">{intro}</p>
-<details open><summary>{t('Exemplo fictício em reais|Illustrative example in BRL|Ejemplo ficticio en reales|Exemple fictif en réaux|Beispiel in Real')}</summary>
+<details id="task-example" open><summary>{t('Exemplo fictício em reais|Illustrative example in BRL|Ejemplo ficticio en reales|Exemple fictif en réaux|Beispiel in Real')}</summary>
 <p>{t('R$ 14 mil de nuvem, R$ 1.800 de IA e R$ 4.500 de software somam R$ 20.300 por mês. Em doze meses iguais, seriam R$ 243.600.|BRL 14,000 in cloud costs, 1,800 in AI and 4,500 in software total BRL 20,300 per month. Twelve identical months would cost BRL 243,600.|14.000 reales de nube, 1.800 de IA y 4.500 de software suman 20.300 al mes. Doce meses iguales costarían 243.600 reales.|14 000 réaux pour le cloud, 1 800 pour l’IA et 4 500 pour les logiciels donnent 20 300 réaux par mois, soit 243 600 sur douze mois identiques.|14.000 Real für Cloud, 1.800 für KI und 4.500 für Software ergeben 20.300 Real im Monat. Bei gleichbleibenden Kosten sind das 243.600 Real im Jahr.')}</p></details>
 <div class="review">
 <form id="finops-form" hidden autocomplete="off"><h2>{heading}</h2>
